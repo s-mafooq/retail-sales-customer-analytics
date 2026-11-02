@@ -1,0 +1,18 @@
+Metric,Value
+Total rows,541909
+Total columns,8
+Exact duplicate rows beyond first occurrence,5268
+Cancellation-coded rows,9288
+Other invoice rows,532621
+Negative quantities with C prefix,9288
+Negative quantities without C prefix,1336
+C-prefixed rows with nonnegative quantity,0
+Earliest invoice date,2010-12-01 08:26:00
+Latest invoice date,2011-12-09 12:50:00
+Distinct calendar months,13
+Quantity — negative,10624
+Quantity — zero,0
+Quantity — positive,531285
+UnitPrice — negative,2
+UnitPrice — zero,2515
+UnitPrice — positive,539392

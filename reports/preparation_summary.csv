@@ -1,0 +1,17 @@
+Metric,Value
+Original rows,541909
+Original columns,8
+Distinct invoice numbers,25900
+Distinct identifiable customers,4372
+Exact duplicate occurrences,5268
+Rows with missing CustomerID,135080
+Cancellation-coded rows,9288
+Negative quantity rows,10624
+Negative quantities with C prefix,9288
+Negative quantities without C prefix,1336
+Zero UnitPrice rows,2515
+Negative UnitPrice rows,2
+Missing Description rows,1454
+Earliest invoice date,2010-12-01 08:26:00
+Latest invoice date,2011-12-09 12:50:00
+Distinct calendar months,13

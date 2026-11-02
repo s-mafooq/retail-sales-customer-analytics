@@ -1,0 +1,9 @@
+Issue,Evidence,Decision,Reason,Status
+Exact duplicate rows,"5268 duplicate occurrences beyond first copy","Flag for investigation; do not automatically delete","Repeated lines may affect totals, but identical rows are not automatically erroneous","Pending validation"
+Missing CustomerID,"135080 rows missing CustomerID","Retain records; treat customer identity as unknown","Preserves transaction-level analysis while limiting customer-level analysis","Provisional"
+Cancellation-coded invoices,"9288 InvoiceNo values begin with C","Classify separately; do not automatically treat as ordinary sales","Invoice prefix is a useful signal but does not establish the accounting treatment","Pending validation"
+Negative quantities,"10624 rows have Quantity below zero; 1336 lack C prefix","Retain and investigate separately","Negative quantities may represent returns or other adjustments","Pending validation"
+Zero unit prices,"2515 rows have UnitPrice equal to zero","Flag for investigation; exclude from positive-price sales metrics where appropriate","Zero-price lines may be legitimate promotional or other transactions","Pending validation"
+Negative unit prices,"2 rows have UnitPrice below zero","Flag and investigate separately","Unusual prices require review before inclusion in ordinary sales calculations","Pending validation"
+Missing descriptions,"1454 rows have missing Description","Retain records and flag missing descriptions","Missing labels do not necessarily invalidate other transaction fields","Pending validation"
+Partial calendar months,"December 2010 and December 2011 are incomplete","Account for partial months in time-based comparisons","Partial periods are not directly comparable with complete months","Documented"
