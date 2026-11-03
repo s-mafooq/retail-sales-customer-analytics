@@ -1,47 +1,99 @@
 # Retail Sales & Customer Behaviour Analytics
 
-An end-to-end retail analytics portfolio project using Python, SQL, Excel and Power BI to investigate transactional data, assess data quality, analyse customer purchasing behaviour and communicate evidence-based business findings.
+An end-to-end retail analytics portfolio project using **Python, SQL,
+Excel and Power BI**. The project examines transactional data, assesses
+data quality, analyses customer purchasing behaviour and translates the
+results into evidence-based business findings.
 
-## 1. Project Overview
+> **Analytical principle:** All findings are descriptive observations
+> from the analysed dataset. Recorded line value is not audited revenue,
+> profit, margin or customer lifetime value.
 
-### Objective
+## Project at a glance
 
-Build a reproducible analytics workflow that transforms raw retail transactions into validated analytical datasets and an interactive business intelligence report.
+  -----------------------------------------------------------------------
+  Area                                Details
+  ----------------------------------- -----------------------------------
+  Dataset                             UCI Online Retail
 
-The project investigates five areas:
+  Observation period                  1 December 2010 -- 9 December 2011
 
-- Data quality and transaction integrity.
-- Monthly sales and invoice trends.
-- Product and country-level performance.
-- Customer purchasing frequency and repeat behaviour.
-- Customer value distribution and cohort retention.
+  Original records                    541,909 product-line records
 
-The emphasis is on transparent metric definitions, reproducible analysis and careful interpretation rather than presenting descriptive results as causal business conclusions.
+  Original fields                     8
+
+  Tools                               Python, pandas, DuckDB SQL, Excel,
+                                      Power BI, Git
+
+  Main outputs                        Prepared Parquet dataset, 25 SQL
+                                      analyses, analytical CSV exports,
+                                      three-page Power BI report,
+                                      business insights register
+  -----------------------------------------------------------------------
+
+## 1. Project objective
+
+Build a reproducible analytics workflow that transforms raw retail
+transactions into a prepared analytical dataset, answers business
+questions using SQL and communicates the findings through an interactive
+Power BI report.
+
+The analysis focuses on five areas:
+
+1.  Data quality and transaction integrity.
+2.  Monthly sales and invoice trends.
+3.  Product and country-level performance.
+4.  Customer purchasing frequency and repeat behaviour.
+5.  Customer value distribution and cohort activity.
+
+The emphasis is on transparent metric definitions, reproducible analysis
+and careful interpretation---not presenting descriptive results as
+causal business conclusions.
+
+## 2. Dataset and technology
 
 ### Dataset
 
-- **Source:** [UCI Machine Learning Repository — Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail)
-- **Period:** 1 December 2010 – 9 December 2011
-- **Original records:** 541,909
-- **Original columns:** 8
-- **Domain:** Online retail and e-commerce
+-   **Source:** [UCI Machine Learning Repository --- Online
+    Retail](https://archive.ics.uci.edu/dataset/352/online+retail)
+-   **Period:** 1 December 2010 to 9 December 2011.
+-   **Original records:** 541,909.
+-   **Original columns:** 8.
+-   **Domain:** Online retail and e-commerce.
 
-Each row represents a product line item, not necessarily a complete order.
+Each row represents a product line item. An invoice can contain multiple
+rows, so row counts must not be treated as order or invoice counts.
 
-### Technology Stack
+### Technology stack
 
-| Technology | Application |
-|---|---|
-| Python | Data profiling, validation, preparation and analytical exports |
-| pandas | Data manipulation and reporting |
-| DuckDB SQL | Aggregations, ranking, reconciliation and cohort analysis |
-| Excel | Data-quality inspection and duplicate analysis |
-| Power BI | Interactive dashboards and analytical visualisations |
-| Git and GitHub | Version control and project documentation |
+  -----------------------------------------------------------------------
+  Technology                          Use in this project
+  ----------------------------------- -----------------------------------
+  Python                              Data profiling, validation,
+                                      preparation and analytical exports
 
-## 2. Project Structure
+  pandas                              Data manipulation and reporting
 
-```text
+  DuckDB SQL                          Aggregation, ranking,
+                                      reconciliation and cohort analysis
+
+  Excel                               Data-quality inspection and
+                                      duplicate analysis
+
+  Power BI                            Interactive dashboards and
+                                      analytical visualisations
+
+  Git and GitHub                      Version control and project
+                                      documentation
+  -----------------------------------------------------------------------
+
+## 3. Repository structure
+
+The tree below describes the project workspace. The raw source file and
+generated data assets are local inputs/outputs and may be excluded from
+Git by `.gitignore`.
+
+``` text
 retail-sales-analytics/
 ├── data/
 │   ├── raw/
@@ -65,7 +117,8 @@ retail-sales-analytics/
 │   ├── prepare_data.py
 │   ├── export_analysis.py
 │   ├── export_purchase_frequency.py
-│   └── export_monthly_sales.py
+│   ├── export_monthly_sales.py
+│   └── validate_business_insights_register.py
 ├── sql/
 │   ├── 01_profile_processed_data.sql
 │   ├── 02_monthly_sales.sql
@@ -96,535 +149,731 @@ retail-sales-analytics/
 │   ├── missing_values_report.csv
 │   ├── data_quality_summary.csv
 │   ├── data_quality_decisions.csv
-│   └── preparation_summary.csv
+│   ├── preparation_summary.csv
+│   ├── business_insights.csv
+│   └── business_insights_and_recommendations.md
 ├── powerbi/
 │   └── Retail_Sales_and_Customer_Analytics.pbix
 ├── README.md
 └── .gitignore
 ```
 
-The raw dataset, processed Parquet file and generated reports are local data assets and may be excluded from Git. The original dataset can be obtained from UCI, and the preparation scripts regenerate the processed analytical dataset.
-
-## 3. Data Quality Assessment
-
-The original dataset was profiled before preparation. The preparation pipeline preserves the original records and adds data-quality flags rather than silently deleting potentially meaningful transactions.
-
-### Initial data profile
-
-| Check | Observed result |
-|---|---:|
-| Original rows | 541,909 |
-| Original columns | 8 |
-| Exact duplicate occurrences beyond first instances | 5,268 |
-| Missing CustomerID | 135,080 (24.93%) |
-| Missing Description | 1,454 |
-| Negative quantities | 10,624 |
-| Zero unit prices | 2,515 |
-| Negative unit prices | 2 |
-| C-prefixed invoice rows | 9,288 |
-| Distinct invoices | 25,900 |
-| Distinct identifiable customers | 4,372 |
-
-### Data preparation approach
-
-The processed Parquet dataset retains all 541,909 source rows and all eight original fields. Eight additional flags identify potential data-quality conditions:
-
-- `IsExactDuplicate`
-- `HasMissingCustomerID`
-- `IsCancellationCoded`
-- `HasNegativeQuantity`
-- `HasZeroUnitPrice`
-- `HasNegativeUnitPrice`
-- `HasMissingDescription`
-- `NegativeQuantityWithoutCPrefix`
-
-`IsExactDuplicate` flags later occurrences of an exact duplicate row, retaining the first occurrence. It does not automatically establish that a transaction should be removed.
-
-### Important data-quality findings
-
-- All 9,288 cancellation-coded rows have negative quantities.
-- A further 1,336 negative-quantity rows do not have a C-prefixed invoice number.
-- Missing CustomerIDs affect 24.93% of the original records.
-- There are 2,515 zero-unit-price rows.
-- The two negative-unit-price records relate to bad-debt adjustments, with a unit price of -£11,062.06 each.
-- Some stock codes represent postage, manual adjustments, discounts, samples or other non-standard transactions. These require explicit treatment rather than automatic classification as merchandise.
-
-### Investigation of stock code 23843
-
-A transaction investigation identified an important cancellation pair:
-
-- Stock code: `23843` — PAPER CRAFT, LITTLE BIRDIE.
-- Original transaction: 80,995 units at £2.08.
-- Matching cancellation: -80,995 units at £2.08.
-- Both transactions relate to the same customer.
-- The cancellation was recorded 12 minutes after the original transaction.
-- The two recorded line values offset each other.
-
-This demonstrates why positive-only product rankings can overstate recorded sales activity when cancellations and returns are ignored.
-
-## 4. Metric Definitions and Analytical Rules
-
-The project uses multiple analytical datasets. Their figures are not interchangeable because they apply different filters and answer different questions.
-
-### 4.1 All-source-row recorded line value
-
-**Definition:** Sum of `Quantity × UnitPrice` across all original source rows.
-
-| Metric | Result |
-|---|---:|
-| Rows | 541,909 |
-| Combined recorded line value | £9,747,747.93 |
-
-This descriptive measure includes duplicate occurrences, cancellations, returns, zero-price lines and unusual adjustments.
-
-It is not audited net revenue.
-
-### 4.2 Provisional positive-quantity measure
-
-**Definition:** Sum of `Quantity × UnitPrice` where quantity and unit price are positive, excluding cancellation-coded invoices and exact duplicate occurrences.
-
-| Metric | Result |
-|---|---:|
-| Rows | 524,878 |
-| Recorded line value | £10,642,110.80 |
-
-This is a provisional analytical measure, not audited net revenue. It exceeds the all-row total because negative adjustments and cancellation-coded invoices are excluded.
-
-The result is sensitive to the selected exclusion rules.
-
-### 4.3 Dashboard combined recorded line value
-
-The main dashboard KPI and reconciled monthly sales chart use the following rules:
-
-- Exclude later exact duplicate occurrences.
-- Exclude stock codes `DOT`, `POST` and `M`.
-- Retain negative quantities so cancellation-coded values can offset positive values.
-- Calculate recorded line value as `Quantity × UnitPrice`.
-
-The resulting global KPI is:
-
-| Metric | Result |
-|---|---:|
-| Retained line-item rows | 534,109 |
-| Distinct invoices | 25,476 |
-| Identifiable customers | 4,363 |
-| Combined recorded line value | £9,522,565.02 |
-
-This is a filtered combined recorded line value, not audited net revenue, profit or margin.
-
-The stock-code exclusions are explicit modelling decisions. They do not establish that every remaining stock code represents a conventional merchandise product.
-
-### 4.4 Customer-analysis population
-
-Customer behaviour analysis applies a more restrictive transaction filter:
-
-- Exclude later exact duplicate occurrences.
-- Exclude stock codes `DOT`, `POST` and `M`.
-- Require a non-null CustomerID.
-- Exclude cancellation-coded invoice rows.
-- Require positive quantity and positive unit price.
-
-This produces the following population:
-
-| Metric | Result |
-|---|---:|
-| Global identifiable customers | 4,363 |
-| Customers with qualifying purchases | 4,335 |
-| Customers without qualifying purchases | 28 |
-
-The customer-analysis population must not be confused with the global identifiable customer KPI.
-
-The sum of country-level distinct customer counts is 4,371 because eight customers appear in multiple countries. The global distinct customer count remains 4,363.
-
-### 4.5 Customer-analysis value
-
-Customer-level value is calculated using the qualifying customer-analysis population and the recorded line value of its included transactions.
-
-The total qualifying customer value is **£8,744,078.64**.
-
-This differs from the £9,522,565.02 dashboard KPI because the customer-analysis dataset applies additional customer and transaction filters.
-
-### 4.6 Monthly sales reconciliation
-
-The original `02_monthly_sales.sql` query calculates recorded line value across all source rows. It is retained for comparison and data-quality investigation.
-
-The dashboard monthly trend instead uses `24_monthly_filtered_sales.sql`, which applies the same duplicate and stock-code exclusions as the dashboard KPI.
-
-The companion query, `25_monthly_filtered_invoice_metrics.sql`, applies the same filters and calculates distinct invoice volume and average recorded value per invoice for each month.
-
-Both queries retain cancellation-coded rows and negative quantities while excluding later exact duplicate occurrences and stock codes DOT, POST and M.
-
-The reconciled monthly query and exported CSV return 13 months and a total of **£9,522,565.02**, matching the global dashboard KPI exactly. Query 25 also reconciles to the same total, with a difference of **£0.00**.
-
-This ensures the monthly trend, invoice volume and average recorded invoice value use consistent transaction filters. These recorded values are not audited net revenue or profit.
-### Other limitations
-
-- The dataset does not contain product costs, so profit and gross margin cannot be calculated.
-- December 2010 and December 2011 are partial months.
-- December 2011 observations end on 9 December.
-- The dataset has not been reconciled against accounting records.
-- Missing CustomerIDs limit customer-level analysis.
-- Customer and invoice counts depend on the aggregation level. Summing distinct counts across months or countries can double-count entities.
-
-## 5. Business Analysis and Findings
-
-### 5.1 Monthly sales analysis
-
-Monthly sales summaries were generated using DuckDB. The reconciled dashboard measure excludes later exact duplicate occurrences and stock codes `DOT`, `POST` and `M`, while retaining negative quantities.
-
-| Month | Combined recorded line value |
-|---|---:|
-| December 2010 | £717,720.33 |
-| January 2011 | £544,664.56 |
-| February 2011 | £486,858.17 |
-| March 2011 | £668,444.80 |
-| April 2011 | £480,123.29 |
-| May 2011 | £717,531.98 |
-| June 2011 | £712,694.33 |
-| July 2011 | £666,328.39 |
-| August 2011 | £665,644.60 |
-| September 2011 | £997,514.06 |
-| October 2011 | £1,045,297.89 |
-| November 2011 | £1,409,671.81 |
-| December 2011 | £410,070.81 |
-
-November 2011 is the highest recorded month in this measure.
-
-December 2011 is incomplete, with observations ending on 9 December. It should not be compared directly with full calendar months.
-
-These are descriptive findings. The analysis does not establish the causes of monthly changes.
-
-### 5.2 Country analysis
-
-The country summary contains 38 country or region categories.
-
-The following figures use the dashboard's filtered combined recorded line value measure.
-
-| Rank | Country/region | Combined recorded line value | Share |
-|---:|---|---:|---:|
-| 1 | United Kingdom | £8,027,793.46 | 84.30% |
-| 2 | Netherlands | £283,273.14 | 2.97% |
-| 3 | EIRE | £264,120.51 | 2.77% |
-| 4 | Germany | £200,619.66 | 2.11% |
-| 5 | France | £182,262.60 | 1.91% |
-| 6 | Australia | £136,922.50 | 1.44% |
-
-The UK accounts for approximately 84.3% of combined recorded line value under the selected exclusions.
-
-These results describe the analysed dataset, not necessarily the retailer's complete market performance or profitability.
-
-### 5.3 Product analysis
-
-Product rankings were investigated using positive-quantity and net recorded product-value approaches.
-
-The analysis identified several high-value merchandise products, including:
-
-- REGENCY CAKESTAND 3 TIER.
-- PARTY BUNTING.
-- WHITE HANGING HEART T-LIGHT HOLDER.
-- JUMBO BAG RED RETROSPOT.
-- RABBIT NIGHT LIGHT.
-
-The product analysis also investigated stock code `23843`, demonstrating how a large cancellation can materially change the interpretation of a product's positive transaction value.
-
-Product value should not be confused with product profitability because cost data is unavailable.
-
-### 5.4 Purchase frequency and repeat purchasing
-
-Customer purchase frequency was calculated using qualifying identifiable customers.
-
-| Purchase frequency | Customers | Share |
-|---|---:|---:|
-| 1 invoice | 1,505 | 34.72% |
-| 2–3 invoices | 1,334 | 30.77% |
-| 4–5 invoices | 631 | 14.56% |
-| 6–10 invoices | 533 | 12.30% |
-| 11+ invoices | 332 | 7.66% |
-| **Total** | **4,335** | **100%** |
+The original dataset is available from UCI. The preparation workflow
+creates the processed Parquet dataset and the export scripts regenerate
+the analytical CSV files. Generated data assets are not required to be
+committed if they are excluded by `.gitignore`.
+
+## 4. Data quality assessment
+
+The original dataset was profiled before preparation. The preparation
+pipeline retains the source records and adds flags for conditions
+requiring investigation rather than silently deleting potentially
+meaningful transactions.
+
+### Initial profile
+
+  Check                                                            Result
+  ---------------------------------------------------- ------------------
+  Original rows                                                   541,909
+  Original columns                                                      8
+  Exact duplicate occurrences beyond first instances                5,268
+  Missing `CustomerID`                                   135,080 (24.93%)
+  Missing `Description`                                             1,454
+  Negative quantities                                              10,624
+  Zero unit prices                                                  2,515
+  Negative unit prices                                                  2
+  C-prefixed invoice rows                                           9,288
+  Distinct invoices                                                25,900
+  Distinct identifiable customers                                   4,372
+
+### Preparation and quality flags
+
+The processed Parquet dataset retains all 541,909 source rows and the
+eight original fields. It adds eight flags:
+
+-   `IsExactDuplicate`
+-   `HasMissingCustomerID`
+-   `IsCancellationCoded`
+-   `HasNegativeQuantity`
+-   `HasZeroUnitPrice`
+-   `HasNegativeUnitPrice`
+-   `HasMissingDescription`
+-   `NegativeQuantityWithoutCPrefix`
+
+`IsExactDuplicate` flags later occurrences of an exact duplicate row;
+the first occurrence is retained. The flag identifies repeated records
+but does not, by itself, prove that a record should be excluded from
+every analysis.
+
+### Findings requiring explicit treatment
+
+-   All 9,288 C-prefixed invoice rows have negative quantities.
+-   A further 1,336 negative-quantity rows do not have a C-prefixed
+    invoice number.
+-   Missing `CustomerID` values affect 24.93% of source rows.
+-   There are 2,515 zero-unit-price rows.
+-   The two negative-unit-price records are bad-debt adjustments, each
+    with a unit price of -£11,062.06.
+-   Some stock codes represent postage, manual adjustments, discounts,
+    samples or other non-standard transactions. These require
+    investigation and explicit modelling decisions rather than automatic
+    classification as merchandise.
+
+### Transaction investigation: stock code `23843`
+
+A transaction-level investigation identified a cancellation pair for
+`PAPER CRAFT, LITTLE BIRDIE`:
+
+-   Original transaction: 80,995 units at £2.08.
+-   Matching cancellation: -80,995 units at £2.08.
+-   Both transactions relate to the same customer.
+-   The cancellation was recorded 12 minutes after the original
+    transaction.
+-   The two recorded line values offset each other.
+
+This example demonstrates why a positive-quantity product ranking can
+overstate recorded sales activity when cancellations and returns are
+ignored.
+
+## 5. Metric definitions and analytical populations
+
+The project deliberately uses different analytical populations for
+different questions. Their figures are not interchangeable. The filters
+below should be read alongside each result.
+
+### 5.1 All-source-row recorded line value
+
+**Definition:** Sum of `Quantity × UnitPrice` across every original
+source row.
+
+  Metric                                  Result
+  ------------------------------ ---------------
+  Rows                                   541,909
+  Combined recorded line value     £9,747,747.93
+
+This descriptive measure includes duplicate occurrences, cancellations,
+returns, zero-price lines and unusual adjustments. It is not audited net
+revenue.
+
+### 5.2 Provisional positive-quantity measure
+
+**Definition:** Sum of `Quantity × UnitPrice` where quantity and unit
+price are positive, excluding C-prefixed cancellation invoices and later
+exact duplicate occurrences.
+
+  Metric                          Result
+  --------------------- ----------------
+  Rows                           524,878
+  Recorded line value     £10,642,110.80
+
+This is a provisional analytical measure, not audited net revenue. It is
+higher than the all-source-row total because negative adjustments and
+cancellation-coded invoices are excluded. The result is sensitive to the
+selected exclusion rules.
+
+### 5.3 Dashboard combined recorded line value
+
+The Executive Overview KPI and reconciled monthly sales chart use these
+rules:
+
+-   Exclude later exact duplicate occurrences.
+-   Exclude stock codes `DOT`, `POST` and `M`.
+-   Retain negative quantities so cancellation-coded values can offset
+    positive values.
+-   Calculate recorded line value as `Quantity × UnitPrice`.
+
+  Metric                                      Result
+  ------------------------------ -------------------
+  Retained line-item rows                    534,109
+  Distinct invoices                           25,476
+  Identifiable customers                       4,363
+  Combined recorded line value     **£9,522,565.02**
+
+This is a filtered combined recorded line value---not audited net
+revenue, profit or margin. Excluding `DOT`, `POST` and `M` is an
+explicit modelling decision; it does not prove that every remaining
+stock code is a conventional merchandise product.
+
+### 5.4 Customer-analysis population
+
+Customer behaviour analysis applies a more restrictive transaction
+filter:
+
+-   Exclude later exact duplicate occurrences.
+-   Exclude stock codes `DOT`, `POST` and `M`.
+-   Require a non-null `CustomerID`.
+-   Exclude cancellation-coded invoice rows.
+-   Require positive quantity and positive unit price.
+
+  Metric                                     Result
+  ---------------------------------------- --------
+  Global identifiable customers               4,363
+  Customers with qualifying purchases         4,335
+  Customers without qualifying purchases         28
+
+The sum of country-level distinct customer counts is 4,371 because eight
+customers appear in more than one country. The global distinct customer
+count remains 4,363.
+
+### 5.5 Customer-analysis value
+
+Customer-level value is calculated from the qualifying customer-analysis
+population and the recorded line value of its included transactions.
+
+**Total qualifying customer value: £8,744,078.64.**
+
+This differs from the £9,522,565.02 dashboard KPI because customer
+analysis applies additional customer and transaction filters. These
+figures answer different questions and should not be reconciled as if
+they used the same population.
+
+### 5.6 Monthly sales reconciliation
+
+`02_monthly_sales.sql` calculates recorded line value across all source
+rows and is retained for comparison and data-quality investigation.
+
+The dashboard monthly trend uses `24_monthly_filtered_sales.sql`,
+applying the same duplicate and stock-code exclusions as the dashboard
+KPI. `25_monthly_filtered_invoice_metrics.sql` applies the same filters
+and calculates distinct invoice volume and average recorded value per
+invoice.
+
+Both reconciled queries retain cancellation-coded rows and negative
+quantities while excluding later exact duplicate occurrences and stock
+codes `DOT`, `POST` and `M`.
+
+The monthly query and its exported CSV contain 13 months and total
+**£9,522,565.02**, matching the global dashboard KPI. Query 25 also
+reconciles to the same total, with a difference of **£0.00**.
+
+The average recorded value per invoice is calculated from this filtered
+population, which still includes cancellation-coded rows and negative
+quantities. It should not be described as a conventional clean average
+order value.
+
+### Other analytical limitations
+
+-   The dataset contains no product cost data, so profit and gross
+    margin cannot be calculated.
+-   December 2010 and December 2011 are partial months.
+-   December 2011 observations end on 9 December.
+-   The data has not been reconciled against accounting records.
+-   Missing `CustomerID` values limit customer-level analysis.
+-   Distinct customer and invoice counts depend on aggregation level.
+    Summing distinct counts across months or countries can double-count
+    entities.
+
+## 6. Business analysis and findings
+
+### 6.1 Monthly sales
+
+The reconciled dashboard measure excludes later exact duplicate
+occurrences and stock codes `DOT`, `POST` and `M`, while retaining
+negative quantities.
+
+  Month              Combined recorded line value
+  ---------------- ------------------------------
+  December 2010                       £717,720.33
+  January 2011                        £544,664.56
+  February 2011                       £486,858.17
+  March 2011                          £668,444.80
+  April 2011                          £480,123.29
+  May 2011                            £717,531.98
+  June 2011                           £712,694.33
+  July 2011                           £666,328.39
+  August 2011                         £665,644.60
+  September 2011                      £997,514.06
+  October 2011                      £1,045,297.89
+  November 2011                 **£1,409,671.81**
+  December 2011                       £410,070.81
+
+November 2011 is the highest recorded month under this measure. December
+2011 is incomplete, with observations ending on 9 December, and should
+not be compared directly with full calendar months. These are
+descriptive findings; the analysis does not establish the causes of
+monthly changes.
+
+### 6.2 Country performance
+
+The country summary contains 38 country or region categories. The
+figures below use the dashboard's filtered combined recorded line value.
+
+    Rank Country/region     Combined recorded line value    Share
+  ------ ---------------- ------------------------------ --------
+       1 United Kingdom                    £8,027,793.46   84.30%
+       2 Netherlands                         £283,273.14    2.97%
+       3 EIRE                                £264,120.51    2.77%
+       4 Germany                             £200,619.66    2.11%
+       5 France                              £182,262.60    1.91%
+       6 Australia                           £136,922.50    1.44%
+
+The UK accounts for approximately 84.3% of combined recorded line value
+under the selected exclusions. This describes the analysed dataset; it
+does not establish market profitability or the retailer's complete
+geographic performance.
+
+### 6.3 Product analysis
+
+Product rankings were investigated using positive-quantity and net
+recorded product-value approaches. High-value merchandise products
+included:
+
+-   REGENCY CAKESTAND 3 TIER.
+-   PARTY BUNTING.
+-   WHITE HANGING HEART T-LIGHT HOLDER.
+-   JUMBO BAG RED RETROSPOT.
+-   RABBIT NIGHT LIGHT.
+
+The investigation of stock code `23843` showed how a large cancellation
+can materially change the interpretation of positive transaction value.
+Product value must not be confused with profitability because cost data
+is unavailable.
+
+### 6.4 Purchase frequency and repeat purchasing
+
+Purchase frequency was calculated using the 4,335 qualifying
+identifiable customers.
+
+  Purchase frequency     Customers      Share
+  -------------------- ----------- ----------
+  1 invoice                  1,505     34.72%
+  2--3 invoices              1,334     30.77%
+  4--5 invoices                631     14.56%
+  6--10 invoices               533     12.30%
+  11+ invoices                 332      7.66%
+  **Total**              **4,335**   **100%**
 
 Key findings:
 
-- One-time purchasers: 1,505.
-- Repeat purchasers: 2,830.
-- Repeat purchaser share: 65.28%.
-- One-time purchaser share: 34.72%.
-- Customers with six or more invoices: approximately 19.96%.
+-   One-time purchasers: 1,505 (34.72%).
+-   Repeat purchasers: 2,830 (65.28%).
+-   Customers with six or more invoices: approximately 19.96%.
 
-A repeat purchaser is defined as a qualifying customer with more than one distinct qualifying invoice.
+A repeat purchaser is a qualifying customer with more than one distinct
+qualifying invoice. Repeat purchasing is an observed transaction
+pattern, not proof of customer loyalty.
 
-Repeat purchasing is an observed transaction pattern, not proof of customer loyalty.
+### 6.5 Monthly customer activity
 
-### 5.5 Monthly customer activity
+The analysis distinguishes between:
 
-Monthly activity distinguishes between:
+-   **New customers:** customers whose first qualifying purchase
+    observed in the dataset occurred in the current month.
+-   **Returning customers:** customers whose first observed qualifying
+    purchase occurred in an earlier month and who were active again in
+    the current month.
 
-- **New customers:** customers whose first qualifying purchase observed in the dataset occurred in that month.
-- **Returning customers:** customers whose first observed qualifying purchase occurred in an earlier month and who were active again in the current month.
+  -----------------------------------------------------------------------
+  Month               Active  New customers      Returning      Returning
+                   customers                     customers          share
+  ----------- -------------- -------------- -------------- --------------
+  January                739            416            323         43.71%
+  2011                                                     
 
-Selected findings:
+  March 2011             973            452            521         53.55%
 
-| Month | Active customers | New customers | Returning customers | Returning share |
-|---|---:|---:|---:|---:|
-| January 2011 | 739 | 416 | 323 | 43.71% |
-| March 2011 | 973 | 452 | 521 | 53.55% |
-| June 2011 | 990 | 242 | 748 | 75.56% |
-| September 2011 | 1,261 | 299 | 962 | 76.29% |
-| November 2011 | 1,661 | 323 | 1,338 | 80.55% |
-| December 2011 | 615 | 41 | 574 | 93.33% |
+  June 2011              990            242            748         75.56%
 
-November 2011 has the highest observed active customer count at 1,661.
+  September            1,261            299            962         76.29%
+  2011                                                     
 
-Returning-customer share generally increased over the observed period, although it fluctuated. December 2011 is incomplete, so its 93.33% returning-customer share should not be interpreted as evidence of a sudden improvement.
+  November         **1,661**            323          1,338         80.55%
+  2011                                                     
 
-The term "new customer" refers to first observed activity in the available dataset, not necessarily the customer's first-ever purchase.
+  December               615             41            574         93.33%
+  2011                                                     
+  -----------------------------------------------------------------------
 
-### 5.6 Time to second purchase
+November 2011 has the highest observed active-customer count at 1,661.
+Returning-customer share generally increased over the observed period,
+although it fluctuated. December 2011 is incomplete; its 93.33%
+returning share is not evidence of a sudden improvement.
 
-The analysis measures the time between a customer's first and second qualifying purchases.
+"New customer" means first observed activity in the available dataset,
+not necessarily the customer's first-ever purchase.
 
-A total of 2,830 customers had an observed second qualifying purchase.
+### 6.6 Time to second purchase
 
-| Time to second purchase | Customers | Share |
-|---|---:|---:|
-| 0–7 days | 407 | 14.38% |
-| 8–30 days | 543 | 19.19% |
-| 31–60 days | 611 | 21.59% |
-| 61–90 days | 351 | 12.40% |
-| 91–180 days | 602 | 21.27% |
-| More than 180 days | 316 | 11.17% |
+This analysis measures the time between a customer's first and second
+qualifying purchases. A total of 2,830 customers had an observed second
+qualifying purchase.
 
-Key findings:
+  -----------------------------------------------------------------------
+  Time to second                      Customers  Share of observed repeat
+  purchase                                                     purchasers
+  ------------------- ------------------------- -------------------------
+  0--7 days                                 407                    14.38%
 
-- 33.57% of observed repeat purchasers made their second purchase within 30 days.
-- 55.16% did so within 60 days.
-- 67.56% did so within 90 days.
-- The largest individual time band was 31–60 days.
+  8--30 days                                543                    19.19%
 
-The analysis excludes one-time purchasers who did not make a second qualifying purchase during the observation period. It therefore describes the timing distribution among observed repeat purchasers, not the entire customer population.
+  31--60 days                               611                    21.59%
 
-### 5.7 Customer value comparison
+  61--90 days                               351                    12.40%
 
-One-time and repeat purchasers were compared using qualifying recorded customer value.
+  91--180 days                              602                    21.27%
 
-| Metric | One-time purchasers | Repeat purchasers |
-|---|---:|---:|
-| Customers | 1,505 | 2,830 |
-| Customer share | 34.72% | 65.28% |
-| Total recorded value | £627,166.70 | £8,116,911.94 |
-| Average recorded value/customer | £416.72 | £2,868.17 |
-| Median recorded value/customer | £255.91 | £1,138.80 |
-| Average invoices/customer | 1.00 | 5.98 |
-| Median invoices/customer | 1 | 4 |
+  More than 180 days                        316                    11.17%
+  -----------------------------------------------------------------------
 
-Repeat purchasers account for 92.83% of the qualifying recorded customer value.
+-   33.57% of observed repeat purchasers made their second purchase
+    within 30 days.
+-   55.16% did so within 60 days.
+-   67.56% did so within 90 days.
+-   The largest individual time band was 31--60 days.
 
-Their average recorded value per customer is approximately 6.88 times that of one-time purchasers.
+One-time purchasers who did not make a second qualifying purchase during
+the observation period are excluded from this timing distribution. The
+results describe timing among observed repeat purchasers, not the entire
+customer population. Calendar-day boundaries are used; this is not
+necessarily elapsed 24-hour timing.
 
-This is an association, not evidence that repeat purchasing causes higher customer value. Repeat purchasers have more transactions through which to generate recorded value.
+### 6.7 One-time versus repeat customer value
 
-These figures are not customer lifetime value or customer profitability.
+  Metric                              One-time purchasers   Repeat purchasers
+  --------------------------------- --------------------- -------------------
+  Customers                                         1,505               2,830
+  Customer share                                   34.72%              65.28%
+  Total recorded value                        £627,166.70       £8,116,911.94
+  Average recorded value/customer                 £416.72           £2,868.17
+  Median recorded value/customer                  £255.91           £1,138.80
+  Average invoices/customer                          1.00                5.98
+  Median invoices/customer                              1                   4
 
-### 5.8 Customer value concentration
+Repeat purchasers account for 92.83% of qualifying recorded customer
+value. Their average recorded value per customer is approximately 6.88
+times that of one-time purchasers.
 
-Customers were ranked by qualifying recorded value and grouped into four segments.
+This is an association, not evidence that repeat purchasing causes
+higher customer value. Repeat purchasers have more transactions through
+which to generate recorded value. These figures are not customer
+lifetime value or customer profitability.
 
-| Customer segment | Customers | Recorded value | Share of value |
-|---|---:|---:|---:|
-| Top 10% | 434 | £5,371,248.95 | 61.43% |
-| Next 10% | 433 | £1,152,565.03 | 13.18% |
-| Next 30% | 1,301 | £1,534,952.47 | 17.55% |
-| Bottom 50% | 2,167 | £685,312.19 | 7.84% |
-| **Total** | **4,335** | **£8,744,078.64** | **100%** |
+### 6.8 Customer value concentration
 
-The top 20% of customers account for 74.61% of qualifying recorded value.
+Customers were ranked by qualifying recorded value and grouped into four
+segments.
 
-The bottom 50% account for 7.84%.
+  Customer segment     Customers      Recorded value   Share of value
+  ------------------ ----------- ------------------- ----------------
+  Top 10%                    434       £5,371,248.95           61.43%
+  Next 10%                   433       £1,152,565.03           13.18%
+  Next 30%                 1,301       £1,534,952.47           17.55%
+  Bottom 50%               2,167         £685,312.19            7.84%
+  **Total**            **4,335**   **£8,744,078.64**         **100%**
 
-This indicates a highly concentrated distribution of recorded customer value. It does not establish profitability, acquisition cost or customer loss risk.
+The top 20% of customers account for 74.61% of qualifying recorded
+value, while the bottom 50% account for 7.84%. This indicates a highly
+concentrated distribution of recorded customer value. It does not
+establish profitability, acquisition cost or customer loss risk.
 
-### 5.9 Customer cohort retention
+### 6.9 Customer cohort activity
 
-Customers were assigned to cohorts based on the month of their first observed qualifying purchase.
+Customers were assigned to cohorts based on the month of their first
+observed qualifying purchase. Retention measures the percentage of each
+cohort active in a subsequent calendar month.
 
-Retention measures the percentage of each cohort that was active in a subsequent calendar month.
+  Cohort             Cohort size   Month 2   Month 3
+  ---------------- ------------- --------- ---------
+  December 2010              885    36.50%    32.32%
+  January 2011               416    21.88%    26.68%
+  February 2011              380    18.68%    18.68%
+  March 2011                 452    14.82%    25.22%
+  April 2011                 300    21.00%    20.33%
+  May 2011                   284    19.01%    17.25%
+  June 2011                  242    17.36%    15.70%
+  July 2011                  187    17.65%    20.32%
+  August 2011                169    20.12%    24.26%
+  September 2011             299    23.41%    30.10%
 
-Selected Month 2 and Month 3 results:
+Methodological considerations:
 
-| Cohort | Cohort size | Month 2 retention | Month 3 retention |
-|---|---:|---:|---:|
-| December 2010 | 885 | 36.50% | 32.32% |
-| January 2011 | 416 | 21.88% | 26.68% |
-| February 2011 | 380 | 18.68% | 18.68% |
-| March 2011 | 452 | 14.82% | 25.22% |
-| April 2011 | 300 | 21.00% | 20.33% |
-| May 2011 | 284 | 19.01% | 17.25% |
-| June 2011 | 242 | 17.36% | 15.70% |
-| July 2011 | 187 | 17.65% | 20.32% |
-| August 2011 | 169 | 20.12% | 24.26% |
-| September 2011 | 299 | 23.41% | 30.10% |
+-   The Month 2 versus Month 3 comparison includes ten cohorts with
+    sufficient follow-up for both periods.
+-   December 2010 is left-censored because the dataset begins that
+    month; some customers may have purchased before the observation
+    period.
+-   December 2011 is partial, and later cohorts have fewer observable
+    months.
+-   Monthly cohort activity is not continuous retention. A customer can
+    skip a month and return later, so the measure can increase in a
+    subsequent month.
+-   Differences should not be interpreted as consistent improvement or
+    deterioration without further investigation.
 
-Important methodological considerations:
+All 4,335 qualifying customers were assigned to exactly one cohort.
 
-- The comparison includes ten cohorts with sufficient follow-up for both Month 2 and Month 3.
-- December 2010 is left-censored because the dataset begins in December 2010. Some customers may have purchased before the observation period.
-- December 2011 is a partial month.
-- Later cohorts have fewer observable months.
-- Monthly cohort activity is not continuous retention. A customer can skip a month and return later, so retention can increase in subsequent months.
-- Retention differences should not be interpreted as a consistent improvement or deterioration without further investigation.
+### 6.10 Business insights and recommendations
 
-The cohort analysis assigned all 4,335 qualifying customers to exactly one cohort.
+Seven documented insights are maintained in a structured evidence
+register. Each insight is linked to supporting SQL, quantitative
+evidence, interpretation, recommendations, success measures and
+limitations.
 
-## 6. Power BI Report
+  -----------------------------------------------------------------------
+  ID                      Business area           Main finding
+  ----------------------- ----------------------- -----------------------
+  BI01                    Second-purchase         33.57% of observed
+                          behaviour               repeat purchasers made
+                                                  a second purchase
+                                                  within 30 days.
 
-**File:** `powerbi/Retail_Sales_and_Customer_Analytics.pbix`
+  BI02                    Customer value          The top 10% of
+                          concentration           qualifying customers
+                                                  account for 61.43% of
+                                                  recorded customer
+                                                  value.
+
+  BI03                    One-time vs repeat      Repeat purchasers
+                          purchasers              account for 92.83% of
+                                                  qualifying recorded
+                                                  customer value.
+
+  BI04                    Geographic              The UK accounts for
+                          concentration           84.30% of filtered
+                                                  combined recorded line
+                                                  value.
+
+  BI05                    Monthly sales variation November 2011 recorded
+                                                  £1,409,671.81, the
+                                                  highest monthly value
+                                                  under the reconciled
+                                                  dashboard measure.
+
+  BI06                    Cohort activity         Month 2 and Month 3
+                                                  activity varies across
+                                                  the ten comparable
+                                                  cohorts.
+
+  BI07                    Monthly customer        Returning customers
+                          activity                represented 80.55% of
+                                                  active customers in
+                                                  November 2011.
+  -----------------------------------------------------------------------
+
+Supporting files:
+
+-   [Structured business insights
+    register](reports/business_insights.csv)
+-   [Detailed business insights and
+    recommendations](reports/business_insights_and_recommendations.md)
+-   [Business insights validation
+    script](python/validate_business_insights_register.py)
+
+Recommendations focus on investigating second-purchase behaviour,
+monitoring customer value concentration, understanding geographic
+exposure and decomposing monthly sales changes. They are
+evidence-informed proposals, not proven interventions. Their
+effectiveness would need to be assessed through further analysis or
+controlled experiments.
+
+## 7. Power BI report
+
+**Report file:**
+[`powerbi/Retail_Sales_and_Customer_Analytics.pbix`](powerbi/Retail_Sales_and_Customer_Analytics.pbix)
 
 The report contains three analytical pages.
 
-### Page 1 — Executive Overview
+### Page 1 --- Executive Overview
 
-Provides a high-level view of retail performance.
+Provides a high-level view of retail performance:
 
-Includes:
+-   Combined recorded line value KPI.
+-   Distinct invoice KPI.
+-   Identifiable customer KPI.
+-   Monthly combined recorded line value trend.
+-   Country contribution and top markets.
+-   Purchase-frequency distribution.
+-   Monthly active customers: new versus returning.
 
-- Combined recorded line value KPI.
-- Distinct invoice KPI.
-- Identifiable customer KPI.
-- Monthly combined recorded line value trend.
-- Country contribution.
-- Top 10 markets.
-- Purchase frequency distribution.
-- Monthly active customers: new vs returning.
+The monthly trend and global recorded-value KPI use consistent duplicate
+and stock-code exclusion rules.
 
-The monthly trend and global recorded-value KPI use consistent duplicate and stock-code exclusion rules.
+### Page 2 --- Customer Behaviour
 
-### Page 2 — Customer Behaviour
+Focuses on repeat purchasing, customer value and cohort activity:
 
-Focuses on repeat purchasing, customer value and retention.
+-   Time to second purchase.
+-   Average recorded value per customer: one-time versus repeat.
+-   Share of recorded value by customer segment.
+-   Customer cohort retention heatmap.
+-   Month 2 versus Month 3 activity by cohort.
 
-Includes:
+### Page 3 --- Customer Activity
 
-- Time to second purchase.
-- Average recorded value per customer: one-time vs repeat.
-- Share of recorded value by customer segment.
-- Customer cohort retention heatmap.
-- Month 2 vs Month 3 retention by cohort.
+Focuses on changes in the active customer base:
 
-### Page 3 — Customer Activity
+-   Returning-customer share by month.
+-   Monthly active customers: new versus returning.
 
-Focuses on changes in the active customer base over time.
+The report uses separate analytical summary tables for different
+purposes. Tables should not be connected through arbitrary relationships
+merely because they contain similarly named month or customer fields.
 
-Includes:
+### Report screenshots
 
-- Returning-customer share by month.
-- Monthly active customers: new vs returning.
+#### 1. Executive Overview
 
-The report uses separate analytical summary tables for different purposes. These tables should not be connected through arbitrary relationships simply because they contain similarly named month or customer fields.
+The main performance dashboard, showing recorded sales value, invoice volume, customer count, monthly trends, country contribution and purchase frequency.
 
-## 7. Reproducibility
+![Executive Overview](screenshots/executive-overview.png)
 
-The project uses Python for profiling, preparation and exports, and DuckDB for SQL analysis.
+#### 2. Customer Behaviour
 
-### Environment
+Customer purchasing patterns, time to second purchase, customer value distribution and cohort retention.
 
-The project was developed using:
+![Customer Behaviour](screenshots/customer-behaviour.png)
 
-- Python 3.13.1
-- pandas 3.0.6
-- openpyxl 3.1.5
-- DuckDB 2.0.0
+#### 3. Customer Activity
 
-### Setup
+Monthly active customers, distinguishing new and returning customers, alongside the returning-customer share trend.
 
-From the project root, create and activate a virtual environment:
+![Customer Activity](screenshots/customer-activity.png)
 
-```powershell
+## 8. Reproducibility
+
+The workflow uses Python for profiling, preparation and exports, and
+DuckDB for SQL analysis.
+
+### Environment used
+
+-   Python 3.13.1
+-   pandas 3.0.6
+-   openpyxl 3.1.5
+-   DuckDB 2.0.0
+
+### 8.1 Set up the environment
+
+Run from the project root:
+
+``` powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-Install the required packages:
-
-```powershell
 python -m pip install pandas openpyxl duckdb pyarrow
 ```
 
-Download the original Online Retail dataset from the UCI Machine Learning Repository and place it at:
+Download the [UCI Online Retail
+dataset](https://archive.ics.uci.edu/dataset/352/online+retail) and
+place the Excel file at:
 
-```text
+``` text
 data/raw/Online Retail.xlsx
 ```
 
-### Run the preparation workflow
+### 8.2 Profile, validate and prepare the data
 
-```powershell
+``` powershell
 python python/profile_data.py
 python python/validate_data.py
 python python/prepare_data.py
 ```
 
-### Generate analytical exports
+### 8.3 Generate analytical exports
 
-```powershell
+``` powershell
 python python/export_analysis.py
 python python/export_purchase_frequency.py
 python python/export_monthly_sales.py
 ```
 
-The monthly export uses the reconciled transaction filters and writes:
+The monthly export writes:
 
-```text
+``` text
 data/processed/analysis_exports/monthly_sales_summary.csv
 ```
 
-The SQL scripts in the `sql/` directory contain the analytical queries used for profiling, monthly trends, product analysis, country analysis, purchase frequency, customer value and cohort retention.
+### 8.4 Run the business insights register validation
 
-In particular:
+``` powershell
+python python/validate_business_insights_register.py
+```
 
-- `02_monthly_sales.sql` preserves the all-source-row monthly calculation.
-- `24_monthly_filtered_sales.sql` calculates the reconciled monthly dashboard measure.
+The validation script checks:
 
-The processed Parquet dataset is the common analytical source for the SQL workflow.
+-   Required CSV columns and the presence of all seven unique insight
+    IDs.
+-   Existence of SQL files referenced by each insight.
+-   Consistency of the BI05 monthly sales references.
+-   Presence of key analytical limitations in the evidence register.
+-   Required sections and supporting evidence in the Markdown report.
 
-Keep the original raw dataset unchanged so that the preparation and analytical results can be reproduced.
+The script validates documentation structure and references. It does
+**not** independently recalculate every analytical result.
 
-## 8. Limitations and Future Improvements
+### SQL analysis
+
+The `sql/` directory contains 25 queries covering profiling, monthly
+trends, transaction types, data-quality flags, product and country
+analysis, purchase frequency, customer value, customer activity and
+cohort analysis.
+
+Two queries are particularly important for dashboard reconciliation:
+
+-   `02_monthly_sales.sql` preserves the all-source-row monthly
+    calculation.
+-   `24_monthly_filtered_sales.sql` calculates the reconciled monthly
+    dashboard measure.
+-   `25_monthly_filtered_invoice_metrics.sql` calculates invoice volume
+    and average recorded value per invoice using the same monthly
+    filters.
+
+The processed Parquet dataset is the common analytical source for the
+SQL workflow. Keep the original raw dataset unchanged so the preparation
+and analysis can be reproduced.
+
+## 9. Limitations and future work
 
 ### Current limitations
 
-- No product cost or margin data is available.
-- Recorded line value cannot be interpreted as profit.
-- CustomerIDs are missing for approximately one quarter of the original records.
-- The observation period is approximately one year and includes partial December months.
-- The dataset does not establish customer acquisition costs or marketing attribution.
-- Customer cohort retention is based on observed monthly activity, not continuous engagement.
-- Some non-merchandise stock codes may require further investigation.
-- The dashboard contains descriptive analysis, not causal inference.
+-   No product cost or margin data is available; profit and gross margin
+    cannot be calculated.
+-   Recorded line value must not be interpreted as audited revenue.
+-   CustomerIDs are missing for approximately one quarter of the
+    original records.
+-   The observation period is approximately one year and includes
+    partial December months.
+-   The dataset does not provide customer acquisition costs or marketing
+    attribution.
+-   Cohort retention is based on observed monthly activity, not
+    continuous engagement.
+-   Some non-merchandise stock codes may require further investigation.
+-   The analysis is descriptive and does not establish causal
+    relationships.
 
-### Potential future improvements
+### Potential improvements
 
-- Conduct sensitivity analysis using alternative transaction exclusion rules.
-- Investigate non-merchandise stock codes more comprehensively.
-- Examine product-level cancellation and return rates.
-- Develop customer segmentation using recency, frequency and monetary metrics.
-- Investigate seasonality using comparable periods.
-- Add automated data validation and export checks.
-- Improve dashboard usability and publish supporting screenshots.
-- Develop recommendations supported by further analysis and, where possible, cost and margin data.
+-   Conduct sensitivity analysis using alternative transaction-exclusion
+    rules.
+-   Investigate non-merchandise stock codes more comprehensively.
+-   Examine product-level cancellation and return rates.
+-   Develop customer segmentation using recency, frequency and monetary
+    (RFM) metrics.
+-   Investigate seasonality using comparable periods.
+-   Extend automated validation to analytical exports and cross-tool
+    metric reconciliation.
+-   Publish dashboard screenshots and improve report navigation and
+    presentation.
+-   Develop recommendations using cost, margin and acquisition data
+    where available.
 
-## 9. Key Learning Outcomes
+## 10. Skills demonstrated
 
-This project demonstrates practical experience with:
+This project demonstrates practical application of:
 
-- Profiling transactional datasets and quantifying data-quality issues.
-- Building a reproducible Python data-preparation pipeline.
-- Using SQL for aggregations, ranking, reconciliation and cohort analysis.
-- Analysing purchase frequency and repeat-purchase behaviour.
-- Measuring customer value distribution and concentration.
-- Validating results across Python, SQL and Power BI.
-- Designing multi-page Power BI reports.
-- Documenting metric definitions, assumptions and analytical limitations.
-- Using Git and GitHub to manage an analytics project.
+-   Profiling transactional datasets and quantifying data-quality
+    issues.
+-   Building a reproducible Python data-preparation pipeline.
+-   Using SQL for aggregation, ranking, reconciliation and cohort
+    analysis.
+-   Analysing purchase frequency and repeat-purchase behaviour.
+-   Measuring customer value distribution and concentration.
+-   Validating results across Python, SQL and Power BI.
+-   Designing multi-page Power BI reports.
+-   Documenting metric definitions, assumptions and analytical
+    limitations.
+-   Using Git and GitHub to manage an analytics project.
 
----
+------------------------------------------------------------------------
 
-**Interpretation principle:** All findings are descriptive evidence from the analysed dataset. Recorded line value must not be described as audited revenue, profit, margin or customer lifetime value.
+**Interpretation principle:** Findings describe the analysed dataset and
+selected transaction filters. Recorded line value is not audited
+revenue, profit, margin or customer lifetime value.
