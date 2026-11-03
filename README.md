@@ -1,4 +1,4 @@
-# Retail Sales & Customer Behaviour Analytics
+﻿# Retail Sales & Customer Behaviour Analytics
 
 An end-to-end retail analytics portfolio project using **Python, SQL,
 Excel and Power BI**. The project examines transactional data, assesses
@@ -95,67 +95,67 @@ Git by `.gitignore`.
 
 ``` text
 retail-sales-analytics/
-├── data/
-│   ├── raw/
-│   │   └── Online Retail.xlsx
-│   └── processed/
-│       ├── online_retail_flagged.parquet
-│       └── analysis_exports/
-│           ├── monthly_sales_summary.csv
-│           ├── country_sales_summary.csv
-│           ├── purchase_frequency_summary.csv
-│           ├── customer_kpi_summary.csv
-│           ├── monthly_customer_activity.csv
-│           ├── second_purchase_time_bands.csv
-│           ├── customer_value_comparison.csv
-│           ├── customer_value_concentration.csv
-│           ├── customer_cohort_retention.csv
-│           └── cohort_retention_comparison.csv
-├── python/
-│   ├── profile_data.py
-│   ├── validate_data.py
-│   ├── prepare_data.py
-│   ├── export_analysis.py
-│   ├── export_purchase_frequency.py
-│   ├── export_monthly_sales.py
-│   └── validate_business_insights_register.py
-├── sql/
-│   ├── 01_profile_processed_data.sql
-│   ├── 02_monthly_sales.sql
-│   ├── 03_monthly_invoice_metrics.sql
-│   ├── 04_transaction_type_summary.sql
-│   ├── 05_data_quality_flag_summary.sql
-│   ├── 06_sales_metric_comparison.sql
-│   ├── 07_top_products.sql
-│   ├── 08_top_merchandise_products.sql
-│   ├── 09_investigate_stockcode_23843.sql
-│   ├── 10_product_cancellation_impact.sql
-│   ├── 11_net_recorded_product_value.sql
-│   ├── 12_country_sales.sql
-│   ├── 13_country_sales_share.sql
-│   ├── 14_repeat_purchase_analysis.sql
-│   ├── 15_purchase_frequency_distribution.sql
-│   ├── 16_customer_count_reconciliation.sql
-│   ├── 17_monthly_customer_activity.sql
-│   ├── 18_time_to_second_purchase.sql
-│   ├── 19_second_purchase_time_bands.sql
-│   ├── 20_customer_value_comparison.sql
-│   ├── 21_customer_value_concentration.sql
-│   ├── 22_customer_cohort_retention.sql
-│   ├── 23_cohort_retention_comparison.sql
-│   ├── 24_monthly_filtered_sales.sql
-│   └── 25_monthly_filtered_invoice_metrics.sql
-├── reports/
-│   ├── missing_values_report.csv
-│   ├── data_quality_summary.csv
-│   ├── data_quality_decisions.csv
-│   ├── preparation_summary.csv
-│   ├── business_insights.csv
-│   └── business_insights_and_recommendations.md
-├── powerbi/
-│   └── Retail_Sales_and_Customer_Analytics.pbix
-├── README.md
-└── .gitignore
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ raw/
+â”‚   â”‚   â””â”€â”€ Online Retail.xlsx
+â”‚   â””â”€â”€ processed/
+â”‚       â”œâ”€â”€ online_retail_flagged.parquet
+â”‚       â””â”€â”€ analysis_exports/
+â”‚           â”œâ”€â”€ monthly_sales_summary.csv
+â”‚           â”œâ”€â”€ country_sales_summary.csv
+â”‚           â”œâ”€â”€ purchase_frequency_summary.csv
+â”‚           â”œâ”€â”€ customer_kpi_summary.csv
+â”‚           â”œâ”€â”€ monthly_customer_activity.csv
+â”‚           â”œâ”€â”€ second_purchase_time_bands.csv
+â”‚           â”œâ”€â”€ customer_value_comparison.csv
+â”‚           â”œâ”€â”€ customer_value_concentration.csv
+â”‚           â”œâ”€â”€ customer_cohort_retention.csv
+â”‚           â””â”€â”€ cohort_retention_comparison.csv
+â”œâ”€â”€ python/
+â”‚   â”œâ”€â”€ profile_data.py
+â”‚   â”œâ”€â”€ validate_data.py
+â”‚   â”œâ”€â”€ prepare_data.py
+â”‚   â”œâ”€â”€ export_analysis.py
+â”‚   â”œâ”€â”€ export_purchase_frequency.py
+â”‚   â”œâ”€â”€ export_monthly_sales.py
+â”‚   â””â”€â”€ validate_business_insights_register.py
+â”œâ”€â”€ sql/
+â”‚   â”œâ”€â”€ 01_profile_processed_data.sql
+â”‚   â”œâ”€â”€ 02_monthly_sales.sql
+â”‚   â”œâ”€â”€ 03_monthly_invoice_metrics.sql
+â”‚   â”œâ”€â”€ 04_transaction_type_summary.sql
+â”‚   â”œâ”€â”€ 05_data_quality_flag_summary.sql
+â”‚   â”œâ”€â”€ 06_sales_metric_comparison.sql
+â”‚   â”œâ”€â”€ 07_top_products.sql
+â”‚   â”œâ”€â”€ 08_top_merchandise_products.sql
+â”‚   â”œâ”€â”€ 09_investigate_stockcode_23843.sql
+â”‚   â”œâ”€â”€ 10_product_cancellation_impact.sql
+â”‚   â”œâ”€â”€ 11_net_recorded_product_value.sql
+â”‚   â”œâ”€â”€ 12_country_sales.sql
+â”‚   â”œâ”€â”€ 13_country_sales_share.sql
+â”‚   â”œâ”€â”€ 14_repeat_purchase_analysis.sql
+â”‚   â”œâ”€â”€ 15_purchase_frequency_distribution.sql
+â”‚   â”œâ”€â”€ 16_customer_count_reconciliation.sql
+â”‚   â”œâ”€â”€ 17_monthly_customer_activity.sql
+â”‚   â”œâ”€â”€ 18_time_to_second_purchase.sql
+â”‚   â”œâ”€â”€ 19_second_purchase_time_bands.sql
+â”‚   â”œâ”€â”€ 20_customer_value_comparison.sql
+â”‚   â”œâ”€â”€ 21_customer_value_concentration.sql
+â”‚   â”œâ”€â”€ 22_customer_cohort_retention.sql
+â”‚   â”œâ”€â”€ 23_cohort_retention_comparison.sql
+â”‚   â”œâ”€â”€ 24_monthly_filtered_sales.sql
+â”‚   â””â”€â”€ 25_monthly_filtered_invoice_metrics.sql
+â”œâ”€â”€ reports/
+â”‚   â”œâ”€â”€ missing_values_report.csv
+â”‚   â”œâ”€â”€ data_quality_summary.csv
+â”‚   â”œâ”€â”€ data_quality_decisions.csv
+â”‚   â”œâ”€â”€ preparation_summary.csv
+â”‚   â”œâ”€â”€ business_insights.csv
+â”‚   â””â”€â”€ business_insights_and_recommendations.md
+â”œâ”€â”€ powerbi/
+â”‚   â””â”€â”€ Retail_Sales_and_Customer_Analytics.pbix
+â”œâ”€â”€ README.md
+â””â”€â”€ .gitignore
 ```
 
 The original dataset is available from UCI. The preparation workflow
@@ -213,7 +213,7 @@ every analysis.
 -   Missing `CustomerID` values affect 24.93% of source rows.
 -   There are 2,515 zero-unit-price rows.
 -   The two negative-unit-price records are bad-debt adjustments, each
-    with a unit price of -£11,062.06.
+    with a unit price of -Â£11,062.06.
 -   Some stock codes represent postage, manual adjustments, discounts,
     samples or other non-standard transactions. These require
     investigation and explicit modelling decisions rather than automatic
@@ -224,8 +224,8 @@ every analysis.
 A transaction-level investigation identified a cancellation pair for
 `PAPER CRAFT, LITTLE BIRDIE`:
 
--   Original transaction: 80,995 units at £2.08.
--   Matching cancellation: -80,995 units at £2.08.
+-   Original transaction: 80,995 units at Â£2.08.
+-   Matching cancellation: -80,995 units at Â£2.08.
 -   Both transactions relate to the same customer.
 -   The cancellation was recorded 12 minutes after the original
     transaction.
@@ -243,13 +243,13 @@ below should be read alongside each result.
 
 ### 5.1 All-source-row recorded line value
 
-**Definition:** Sum of `Quantity × UnitPrice` across every original
+**Definition:** Sum of `Quantity Ã— UnitPrice` across every original
 source row.
 
   Metric                                  Result
   ------------------------------ ---------------
   Rows                                   541,909
-  Combined recorded line value     £9,747,747.93
+  Combined recorded line value     Â£9,747,747.93
 
 This descriptive measure includes duplicate occurrences, cancellations,
 returns, zero-price lines and unusual adjustments. It is not audited net
@@ -257,14 +257,14 @@ revenue.
 
 ### 5.2 Provisional positive-quantity measure
 
-**Definition:** Sum of `Quantity × UnitPrice` where quantity and unit
+**Definition:** Sum of `Quantity Ã— UnitPrice` where quantity and unit
 price are positive, excluding C-prefixed cancellation invoices and later
 exact duplicate occurrences.
 
   Metric                          Result
   --------------------- ----------------
   Rows                           524,878
-  Recorded line value     £10,642,110.80
+  Recorded line value     Â£10,642,110.80
 
 This is a provisional analytical measure, not audited net revenue. It is
 higher than the all-source-row total because negative adjustments and
@@ -280,14 +280,14 @@ rules:
 -   Exclude stock codes `DOT`, `POST` and `M`.
 -   Retain negative quantities so cancellation-coded values can offset
     positive values.
--   Calculate recorded line value as `Quantity × UnitPrice`.
+-   Calculate recorded line value as `Quantity Ã— UnitPrice`.
 
   Metric                                      Result
   ------------------------------ -------------------
   Retained line-item rows                    534,109
   Distinct invoices                           25,476
   Identifiable customers                       4,363
-  Combined recorded line value     **£9,522,565.02**
+  Combined recorded line value     **Â£9,522,565.02**
 
 This is a filtered combined recorded line value---not audited net
 revenue, profit or margin. Excluding `DOT`, `POST` and `M` is an
@@ -320,9 +320,9 @@ count remains 4,363.
 Customer-level value is calculated from the qualifying customer-analysis
 population and the recorded line value of its included transactions.
 
-**Total qualifying customer value: £8,744,078.64.**
+**Total qualifying customer value: Â£8,744,078.64.**
 
-This differs from the £9,522,565.02 dashboard KPI because customer
+This differs from the Â£9,522,565.02 dashboard KPI because customer
 analysis applies additional customer and transaction filters. These
 figures answer different questions and should not be reconciled as if
 they used the same population.
@@ -343,8 +343,8 @@ quantities while excluding later exact duplicate occurrences and stock
 codes `DOT`, `POST` and `M`.
 
 The monthly query and its exported CSV contain 13 months and total
-**£9,522,565.02**, matching the global dashboard KPI. Query 25 also
-reconciles to the same total, with a difference of **£0.00**.
+**Â£9,522,565.02**, matching the global dashboard KPI. Query 25 also
+reconciles to the same total, with a difference of **Â£0.00**.
 
 The average recorded value per invoice is calculated from this filtered
 population, which still includes cancellation-coded rows and negative
@@ -373,19 +373,19 @@ negative quantities.
 
   Month              Combined recorded line value
   ---------------- ------------------------------
-  December 2010                       £717,720.33
-  January 2011                        £544,664.56
-  February 2011                       £486,858.17
-  March 2011                          £668,444.80
-  April 2011                          £480,123.29
-  May 2011                            £717,531.98
-  June 2011                           £712,694.33
-  July 2011                           £666,328.39
-  August 2011                         £665,644.60
-  September 2011                      £997,514.06
-  October 2011                      £1,045,297.89
-  November 2011                 **£1,409,671.81**
-  December 2011                       £410,070.81
+  December 2010                       Â£717,720.33
+  January 2011                        Â£544,664.56
+  February 2011                       Â£486,858.17
+  March 2011                          Â£668,444.80
+  April 2011                          Â£480,123.29
+  May 2011                            Â£717,531.98
+  June 2011                           Â£712,694.33
+  July 2011                           Â£666,328.39
+  August 2011                         Â£665,644.60
+  September 2011                      Â£997,514.06
+  October 2011                      Â£1,045,297.89
+  November 2011                 **Â£1,409,671.81**
+  December 2011                       Â£410,070.81
 
 November 2011 is the highest recorded month under this measure. December
 2011 is incomplete, with observations ending on 9 December, and should
@@ -400,12 +400,12 @@ figures below use the dashboard's filtered combined recorded line value.
 
     Rank Country/region     Combined recorded line value    Share
   ------ ---------------- ------------------------------ --------
-       1 United Kingdom                    £8,027,793.46   84.30%
-       2 Netherlands                         £283,273.14    2.97%
-       3 EIRE                                £264,120.51    2.77%
-       4 Germany                             £200,619.66    2.11%
-       5 France                              £182,262.60    1.91%
-       6 Australia                           £136,922.50    1.44%
+       1 United Kingdom                    Â£8,027,793.46   84.30%
+       2 Netherlands                         Â£283,273.14    2.97%
+       3 EIRE                                Â£264,120.51    2.77%
+       4 Germany                             Â£200,619.66    2.11%
+       5 France                              Â£182,262.60    1.91%
+       6 Australia                           Â£136,922.50    1.44%
 
 The UK accounts for approximately 84.3% of combined recorded line value
 under the selected exclusions. This describes the analysed dataset; it
@@ -533,9 +533,9 @@ necessarily elapsed 24-hour timing.
   --------------------------------- --------------------- -------------------
   Customers                                         1,505               2,830
   Customer share                                   34.72%              65.28%
-  Total recorded value                        £627,166.70       £8,116,911.94
-  Average recorded value/customer                 £416.72           £2,868.17
-  Median recorded value/customer                  £255.91           £1,138.80
+  Total recorded value                        Â£627,166.70       Â£8,116,911.94
+  Average recorded value/customer                 Â£416.72           Â£2,868.17
+  Median recorded value/customer                  Â£255.91           Â£1,138.80
   Average invoices/customer                          1.00                5.98
   Median invoices/customer                              1                   4
 
@@ -555,11 +555,11 @@ segments.
 
   Customer segment     Customers      Recorded value   Share of value
   ------------------ ----------- ------------------- ----------------
-  Top 10%                    434       £5,371,248.95           61.43%
-  Next 10%                   433       £1,152,565.03           13.18%
-  Next 30%                 1,301       £1,534,952.47           17.55%
-  Bottom 50%               2,167         £685,312.19            7.84%
-  **Total**            **4,335**   **£8,744,078.64**         **100%**
+  Top 10%                    434       Â£5,371,248.95           61.43%
+  Next 10%                   433       Â£1,152,565.03           13.18%
+  Next 30%                 1,301       Â£1,534,952.47           17.55%
+  Bottom 50%               2,167         Â£685,312.19            7.84%
+  **Total**            **4,335**   **Â£8,744,078.64**         **100%**
 
 The top 20% of customers account for 74.61% of qualifying recorded
 value, while the bottom 50% account for 7.84%. This indicates a highly
@@ -634,7 +634,7 @@ limitations.
                                                   value.
 
   BI05                    Monthly sales variation November 2011 recorded
-                                                  £1,409,671.81, the
+                                                  Â£1,409,671.81, the
                                                   highest monthly value
                                                   under the reconciled
                                                   dashboard measure.
@@ -715,19 +715,19 @@ merely because they contain similarly named month or customer fields.
 
 The main performance dashboard, showing recorded sales value, invoice volume, customer count, monthly trends, country contribution and purchase frequency.
 
-![Executive Overview](screenshots/executive-overview.png)
+![Executive Overview](screenshots/executive_overview.png)
 
 #### 2. Customer Behaviour
 
 Customer purchasing patterns, time to second purchase, customer value distribution and cohort retention.
 
-![Customer Behaviour](screenshots/customer-behaviour.png)
+![Customer Behaviour](screenshots/customer_behaviour.png)
 
 #### 3. Customer Activity
 
 Monthly active customers, distinguishing new and returning customers, alongside the returning-customer share trend.
 
-![Customer Activity](screenshots/customer-activity.png)
+![Customer Activity](screenshots/customer_activity.png)
 
 ## 8. Reproducibility
 
@@ -877,3 +877,4 @@ This project demonstrates practical application of:
 **Interpretation principle:** Findings describe the analysed dataset and
 selected transaction filters. Recorded line value is not audited
 revenue, profit, margin or customer lifetime value.
+
