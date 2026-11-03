@@ -90,7 +90,8 @@ retail-sales-analytics/
 │   ├── 21_customer_value_concentration.sql
 │   ├── 22_customer_cohort_retention.sql
 │   ├── 23_cohort_retention_comparison.sql
-│   └── 24_monthly_filtered_sales.sql
+│   ├── 24_monthly_filtered_sales.sql
+│   └── 25_monthly_filtered_invoice_metrics.sql
 ├── reports/
 │   ├── missing_values_report.csv
 │   ├── data_quality_summary.csv
@@ -249,10 +250,13 @@ The original `02_monthly_sales.sql` query calculates recorded line value across 
 
 The dashboard monthly trend instead uses `24_monthly_filtered_sales.sql`, which applies the same duplicate and stock-code exclusions as the dashboard KPI.
 
-The reconciled monthly query and exported CSV return 13 months and a total of **£9,522,565.02**, matching the global dashboard KPI exactly.
+The companion query, `25_monthly_filtered_invoice_metrics.sql`, applies the same filters and calculates distinct invoice volume and average recorded value per invoice for each month.
 
-This ensures the monthly trend and global KPI use consistent transaction filters.
+Both queries retain cancellation-coded rows and negative quantities while excluding later exact duplicate occurrences and stock codes DOT, POST and M.
 
+The reconciled monthly query and exported CSV return 13 months and a total of **£9,522,565.02**, matching the global dashboard KPI exactly. Query 25 also reconciles to the same total, with a difference of **£0.00**.
+
+This ensures the monthly trend, invoice volume and average recorded invoice value use consistent transaction filters. These recorded values are not audited net revenue or profit.
 ### Other limitations
 
 - The dataset does not contain product costs, so profit and gross margin cannot be calculated.

@@ -1,8 +1,8 @@
-\# Business Insights and Recommendations
+# Business Insights and Recommendations
 
 
 
-\## 1. Executive Summary
+## 1. Executive Summary
 
 
 
@@ -14,15 +14,15 @@ The analysis identifies several areas that warrant further investigation:
 
 
 
-\- Repeat purchasers account for a substantially larger share of recorded customer value than one-time purchasers.
+- Repeat purchasers account for a substantially larger share of recorded customer value than one-time purchasers.
 
-\- A relatively small proportion of customers accounts for a large share of recorded value.
+- A relatively small proportion of customers accounts for a large share of recorded value.
 
-\- The UK dominates the recorded geographic sales distribution.
+- The UK dominates the recorded geographic sales distribution.
 
-\- November 2011 has the highest monthly recorded value in the analysed period.
+- November 2011 has the highest monthly recorded value in the analysed period.
 
-\- Customer repeat-purchase timing and cohort activity vary across the observation period.
+- Customer repeat-purchase timing and cohort activity vary across the observation period.
 
 
 
@@ -30,7 +30,7 @@ These findings are descriptive. They do not establish causation, profitability o
 
 
 
-\## 2. Methodology and Metric Definitions
+## 2. Methodology and Metric Definitions
 
 
 
@@ -42,13 +42,13 @@ For the reconciled dashboard sales measure, the analysis:
 
 
 
-\- Excludes later occurrences of exact duplicate rows.
+- Excludes later occurrences of exact duplicate rows.
 
-\- Excludes stock codes `DOT`, `POST` and `M` from ordinary merchandise analysis.
+- Excludes stock codes `DOT`, `POST` and `M` from ordinary merchandise analysis.
 
-\- Retains cancellation-coded invoices and negative quantities.
+- Retains cancellation-coded invoices and negative quantities.
 
-\- Calculates recorded line value as quantity multiplied by unit price.
+- Calculates recorded line value as quantity multiplied by unit price.
 
 
 
@@ -56,13 +56,13 @@ Customer behaviour analysis applies additional filters:
 
 
 
-\- CustomerID must be present.
+- CustomerID must be present.
 
-\- Cancellation-coded rows are excluded.
+- Cancellation-coded rows are excluded.
 
-\- Quantity and UnitPrice must both be positive.
+- Quantity and UnitPrice must both be positive.
 
-\- Exact duplicate occurrences and the three excluded stock codes are removed.
+- Exact duplicate occurrences and the three excluded stock codes are removed.
 
 
 
@@ -74,29 +74,29 @@ A cohort is defined by the month of a customer's first observed qualifying purch
 
 
 
-\## 3. Business Insights
+## 3. Business Insights
 
 
 
-\### BI01 — Second-Purchase Conversion
+### BI01 — Second-Purchase Conversion
 
 
 
-\*\*Evidence\*\*
+**Evidence**
 
 
 
-\- 1,505 customers made one qualifying purchase.
+- 1,505 customers made one qualifying purchase.
 
-\- 2,830 customers made more than one qualifying purchase.
+- 2,830 customers made more than one qualifying purchase.
 
-\- Among the 2,830 observed repeat purchasers, 33.57% made their second purchase within 30 days, 55.16% within 60 days and 67.56% within 90 days.
+- Among the 2,830 observed repeat purchasers, 33.57% made their second purchase within 30 days, 55.16% within 60 days and 67.56% within 90 days.
 
-\- The average time to the second purchase among observed repeat purchasers was 77.15 days; the median was 51 days.
+- The average time to the second purchase among observed repeat purchasers was 77.15 days; the median was 51 days.
 
 
 
-\*\*Interpretation\*\*
+**Interpretation**
 
 
 
@@ -104,7 +104,7 @@ The second purchase is a useful point for investigating customer engagement. How
 
 
 
-\*\*Recommendation\*\*
+**Recommendation**
 
 
 
@@ -112,41 +112,41 @@ Test a post-purchase engagement intervention, such as a product reminder or targ
 
 
 
-\*\*Success measures\*\*
+**Success measures**
 
 
 
-\- Second-purchase conversion among eligible first-time customers.
+- Second-purchase conversion among eligible first-time customers.
 
-\- Time to second purchase.
+- Time to second purchase.
 
-\- Incremental recorded value per eligible customer.
-
-
-
-\*\*Limitations\*\*
+- Incremental recorded value per eligible customer.
 
 
 
-The dataset is observational and does not contain an experiment. It cannot establish that an engagement intervention would cause higher repeat purchasing.
+**Limitations**
 
 
 
-\### BI02 — High-Value Customer Concentration
+The dataset is observational and does not establish that an engagement intervention would cause higher repeat purchasing. The 30-, 60- and 90-day percentages use the 2,830 observed repeat purchasers as their denominator, not all first-time purchasers. Customers without a second purchase during the observation period are excluded. Days are calculated using calendar-day boundaries, not exact elapsed 24-hour periods. Invoices with identical timestamps are ordered using InvoiceNo as a deterministic tie-break.
 
 
 
-\*\*Evidence\*\*
+### BI02 — High-Value Customer Concentration
 
 
 
-\- The top 10% of qualifying customers account for 61.43% of recorded customer value.
-
-\- The top 20% account for 74.61%.
+**Evidence**
 
 
 
-\*\*Interpretation\*\*
+- The top 10% of qualifying customers account for 61.43% of recorded customer value.
+
+- The top 20% account for 74.61%.
+
+
+
+**Interpretation**
 
 
 
@@ -154,7 +154,7 @@ Recorded customer value is concentrated among a relatively small group of custom
 
 
 
-\*\*Recommendation\*\*
+**Recommendation**
 
 
 
@@ -162,45 +162,44 @@ Investigate the purchasing patterns of high-value customers. Consider differenti
 
 
 
-\*\*Success measures\*\*
+**Success measures**
 
 
 
-\- Repeat-purchase rate among high-value customers.
+- Repeat-purchase rate among high-value customers.
 
-\- Recorded value retained from high-value customer segments.
+- Recorded value retained from high-value customer segments.
 
-\- Customer inactivity and reactivation rates.
-
-
-
-\*\*Limitations\*\*
+- Customer inactivity and reactivation rates.
 
 
 
-Recorded value is not profit. The dataset does not include acquisition costs, fulfilment costs, discounts beyond recorded transaction prices or customer-level profitability.
+**Limitations**
 
 
 
-\### BI03 — Customer Value Differences
+Customer segments are based on ranked recorded value during the observed dataset period. Tied values are ordered using CustomerID. Recorded value does not establish customer profitability, lifetime value or future retention risk.
+
+
+### BI03 — Customer Value Differences
 
 
 
-\*\*Evidence\*\*
+**Evidence**
 
 
 
-\- One-time purchasers: 1,505 customers and £627,166.70 in recorded value.
+- One-time purchasers: 1,505 customers and £627,166.70 in recorded value.
 
-\- Repeat purchasers: 2,830 customers and £8,116,911.94 in recorded value.
+- Repeat purchasers: 2,830 customers and £8,116,911.94 in recorded value.
 
-\- Repeat purchasers account for 92.83% of qualifying customer recorded value.
+- Repeat purchasers account for 92.83% of qualifying customer recorded value.
 
-\- Average recorded value per repeat purchaser is approximately 6.88 times that of a one-time purchaser.
+- Average recorded value per repeat purchaser is approximately 6.88 times that of a one-time purchaser.
 
 
 
-\*\*Interpretation\*\*
+**Interpretation**
 
 
 
@@ -208,7 +207,7 @@ Customers who purchase repeatedly contribute substantially more recorded value o
 
 
 
-\*\*Recommendation\*\*
+**Recommendation**
 
 
 
@@ -216,21 +215,21 @@ Develop customer segmentation using recency, frequency and monetary value (RFM).
 
 
 
-\*\*Success measures\*\*
+**Success measures**
 
 
 
-\- Customer distribution by RFM segment.
+- Customer distribution by RFM segment.
 
-\- Repeat-purchase rate by segment.
+- Repeat-purchase rate by segment.
 
-\- Recorded value per customer by segment.
+- Recorded value per customer by segment.
 
-\- Movement between customer segments over time.
+- Movement between customer segments over time.
 
 
 
-\*\*Limitations\*\*
+**Limitations**
 
 
 
@@ -238,29 +237,29 @@ The comparison is descriptive and affected by the length of each customer's obse
 
 
 
-\### BI04 — Geographic Sales Concentration
+### BI04 — Geographic Sales Concentration
 
 
 
-\*\*Evidence\*\*
+**Evidence**
 
 
 
-\- The UK accounts for 84.30% of reconciled recorded value.
+- The UK accounts for 84.30% of reconciled recorded value.
 
-\- The Netherlands accounts for 2.97%.
+- The Netherlands accounts for 2.97%.
 
-\- EIRE accounts for 2.77%.
+- EIRE accounts for 2.77%.
 
-\- Germany accounts for 2.11%.
+- Germany accounts for 2.11%.
 
-\- France accounts for 1.91%.
+- France accounts for 1.91%.
 
-\- Australia accounts for 1.44%.
+- Australia accounts for 1.44%.
 
 
 
-\*\*Interpretation\*\*
+**Interpretation**
 
 
 
@@ -268,7 +267,7 @@ Recorded sales are heavily concentrated in the UK. Several other countries contr
 
 
 
-\*\*Recommendation\*\*
+**Recommendation**
 
 
 
@@ -276,21 +275,21 @@ Investigate international markets using customer counts, repeat-purchase behavio
 
 
 
-\*\*Success measures\*\*
+**Success measures**
 
 
 
-\- Recorded value by country.
+- Recorded value by country.
 
-\- Identifiable customers by country.
+- Identifiable customers by country.
 
-\- Repeat-purchase rate by country.
+- Repeat-purchase rate by country.
 
-\- Average recorded value per invoice by country.
+- Average recorded value per invoice by country.
 
 
 
-\*\*Limitations\*\*
+**Limitations**
 
 
 
@@ -298,19 +297,19 @@ The dataset does not provide marketing costs, delivery costs, local operating co
 
 
 
-\### BI05 — Monthly Sales Variation
+### BI05 — Monthly Sales Variation
 
 
 
-\*\*Evidence\*\*
+**Evidence**
 
 
 
-November 2011 recorded £1,409,671.81, the highest monthly value under the reconciled dashboard measure.
+November 2011 recorded £1,409,671.81, the highest monthly value under the reconciled dashboard measure, across 3,416 distinct invoices, with an average recorded value of £412.67 per invoice.
 
 
 
-\*\*Interpretation\*\*
+**Interpretation**
 
 
 
@@ -318,7 +317,7 @@ The increase in recorded value during November warrants further investigation.
 
 
 
-\*\*Recommendation\*\*
+**Recommendation**
 
 
 
@@ -326,23 +325,23 @@ Decompose monthly changes by invoice volume, average invoice value, customer act
 
 
 
-\*\*Success measures\*\*
+**Success measures**
 
 
 
-\- Monthly recorded line value.
+- Monthly recorded line value.
 
-\- Invoice volume.
+- Invoice volume.
 
-\- Average recorded value per invoice.
+- Average recorded value per invoice.
 
-\- Monthly active customers.
+- Monthly active customers.
 
-\- Product contribution to monthly recorded value.
+- Product contribution to monthly recorded value.
 
 
 
-\*\*Limitations\*\*
+**Limitations**
 
 
 
@@ -350,11 +349,11 @@ The dataset does not establish the cause of the November increase. December 2011
 
 
 
-\### BI06 — Cohort Retention Variation
+### BI06 — Cohort Retention Variation
 
 
 
-\*\*Evidence\*\*
+**Evidence**
 
 
 
@@ -362,13 +361,13 @@ Across the cohorts with the relevant observation windows:
 
 
 
-\- Month 2 activity ranges from 14.82% to 36.50%.
+- Month 2 activity ranges from 14.82% to 36.50%.
 
-\- Month 3 activity ranges from 15.70% to 32.32%.
+- Month 3 activity ranges from 15.70% to 32.32%.
 
 
 
-\*\*Interpretation\*\*
+**Interpretation**
 
 
 
@@ -376,7 +375,7 @@ The proportion of customers active in later calendar months differs across acqui
 
 
 
-\*\*Recommendation\*\*
+**Recommendation**
 
 
 
@@ -384,47 +383,32 @@ Monitor cohort activity over a consistent observation window and investigate dif
 
 
 
-\*\*Success measures\*\*
+**Success measures**
 
 
 
-\- Month 2 and Month 3 cohort activity.
+- Month 2 and Month 3 cohort activity.
 
-\- Later-month cohort activity.
+- Later-month cohort activity.
 
-\- Cohort size and customer composition.
-
-
-
-\*\*Limitations\*\*
+- Cohort size and customer composition.
 
 
 
-Monthly cohort retention measures activity in a particular month, not uninterrupted customer survival. Customers may skip a month and return later. December 2010 is left-censored, and later cohorts have incomplete follow-up periods.
+**Limitations**
 
 
 
-\### BI07 — Monthly Returning-Customer Activity
+Monthly activity measures whether a customer was active in a particular calendar month, not continuous retention. December 2010 is left-censored because customers may have purchased before the dataset began. Query 23 compares cohorts through September 2011 to provide a consistent three-month observation window. Cohort differences do not establish causal effects.
 
 
 
-\*\*Evidence\*\*
+### BI07 — Monthly Returning-Customer Activity
 
-
-
-The returning-customer share among monthly active customers increased from 43.71% in January 2011 to 80.55% in November 2011.
-
-
-
-\*\*Interpretation\*\*
-
-
+**Interpretation**
 
 Returning customers represented a larger share of monthly active customers later in the observed period. This does not, by itself, demonstrate that overall customer retention improved.
-
-
-
-\*\*Recommendation\*\*
+**Recommendation**
 
 
 
@@ -432,29 +416,24 @@ Monitor monthly active, new and returning customers together. Investigate whethe
 
 
 
-\*\*Success measures\*\*
+**Success measures**
 
 
 
-\- Monthly active customers.
+- Monthly active customers.
 
-\- Monthly new customers.
+- Monthly new customers.
 
-\- Monthly returning customers.
+- Monthly returning customers.
 
-\- Returning-customer share.
-
-
-
-\*\*Limitations\*\*
+- Returning-customer share.
 
 
 
-New customers are defined by their first observed qualifying purchase in this dataset, not necessarily their first-ever purchase. The dataset covers a limited period and does not establish why customer activity changed.
+**Limitations**
 
-
-
-\## 4. Consolidated Recommendations
+New customers are defined by their first observed qualifying purchase in the dataset, not necessarily their first-ever purchase. Returning customers are customers with a qualifying purchase in an earlier observed month who also purchase in the current month; this does not necessarily indicate reactivation. December 2011 is partial, and the observed pattern does not establish that retention improved.
+## 4. Consolidated Recommendations
 
 
 
@@ -474,7 +453,7 @@ New customers are defined by their first observed qualifying purchase in this da
 
 
 
-\## 5. Measurement and Validation Principles
+## 5. Measurement and Validation Principles
 
 
 
@@ -498,7 +477,7 @@ Future analysis should:
 
 
 
-\## 6. Overall Conclusion
+## 6. Overall Conclusion
 
 
 
